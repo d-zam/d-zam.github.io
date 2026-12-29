@@ -62,7 +62,7 @@ a:hover { background: var(--yellow); }
 .project { padding-block: 6rem; }
 .project .cols { display: grid; grid-template-columns: 6fr 6fr; gap: 3rem 4rem; margin-top: 2rem; align-items: start; }
 .project p + p { margin-top: 1rem; }
-.project .button { margin-top: 1.75rem; }
+.links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 1.75rem; }
 figure { margin: 0; background: var(--yellow-light); padding: 1.75rem; }
 figcaption { font-size: 1rem; margin-top: 1.25rem; }
 .bars { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem 1rem; align-items: center; margin: 1.25rem 0 0; }
@@ -121,10 +121,10 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
       <h2>Home Health Market Explorer</h2>
       <div class="cols">
         <div>
-          <p>Where does Medicare spend the most on home health care, and why? I'm building this project to find out, using public data from the Centers for Medicare &amp; Medicaid Services.</p>
+          <p>Where does Medicare spend the most on home health care, and why? I built this project to find out, using public data from the Centers for Medicare &amp; Medicaid Services.</p>
           <p>One answer so far: in 2024, Medicare paid about $8,080 per home health patient in Oklahoma, compared with $5,990 nationally, after adjusting for regional prices. Each episode of care cost less than the national average. Patients had more of them.</p>
-          <p>The Python ingestion, dbt models, tests, and semantic layer are built. The interactive dashboard is next.</p>
-          <a class="button" href="https://github.com/d-zam/home-health-market-explorer">See the code on GitHub</a>
+          <p>It runs from a Python API pull through tested dbt models to a semantic layer. You can query the results yourself, right in your browser.</p>
+          <div class="links"><a class="button" href="https://www.daryazamora.com/home-health-market-explorer/">Explore the data</a> <a href="https://github.com/d-zam/home-health-market-explorer">See the code on GitHub</a></div>
         </div>
         <figure>
           <h3>Home health episodes per patient, 2024</h3>
