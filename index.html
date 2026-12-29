@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasha (Darya) Zamora, senior data engineer</title>
+<meta name="description" content="Darya Zamora, who goes by Dasha, is a senior data engineer working with dbt, Snowflake, BigQuery, and Airflow.">
+<link rel="canonical" href="https://www.daryazamora.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c6f25c' d='M0 0h18l-4 15L0 19z'/%3E%3Cpath fill='%23ff9fc8' d='M18 0h14v18l-18-3z'/%3E%3Cpath fill='%23ffe95c' d='M0 19l14-4 18 3v14H0z'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Gabarito"; font-weight: 400 900; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/gabarito@6.0.0/files/gabarito-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson"; font-weight: 200 800; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/atkinson-hyperlegible-next@6.0.0/files/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); }
+
+/* Change the site's colors here */
+:root {
+  --lime: #c6f25c;
+  --lime-light: #e6fab5;
+  --pink: #ff9fc8;
+  --pink-light: #ffd9e8;
+  --yellow: #ffe95c;
+  --yellow-light: #fff6bd;
+  --ink: #40122f;
+  --paper: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 "Atkinson", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Gabarito", system-ui, sans-serif; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: 1.375rem; font-weight: 650; }
+p { margin: 0; max-width: 60ch; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { background: var(--yellow); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+.button { display: inline-block; padding: 0.8rem 1.4rem; background: var(--ink); color: var(--paper); font-weight: 650; text-decoration: none; border-radius: 6px; }
+.button:hover { background: var(--pink); color: var(--ink); }
+
+/* Opening */
+.hero { position: relative; min-height: min(92vh, 860px); display: grid; align-items: center; overflow: hidden; }
+.hero-text { position: relative; padding-block: 4rem; pointer-events: none; }
+.hero-text > * { max-width: 31rem; }
+.hero-text a { pointer-events: auto; }
+.hero h1 { font-size: clamp(3.25rem, 8vw, 6rem); font-weight: 800; letter-spacing: -0.03em; }
+.hero-text p { margin-top: 1.5rem; }
+.hero .name { font-size: 1.375rem; line-height: 1.45; }
+.hero .button { margin-top: 2rem; }
+.grains { position: absolute; inset: 0 0 0 auto; width: 56%; height: 100%; }
+.grains path { stroke: var(--paper); stroke-width: 7; stroke-linejoin: round; cursor: pointer; transition: fill 0.25s; }
+.g0 { fill: var(--lime); } .g1 { fill: var(--pink-light); } .g2 { fill: var(--yellow); }
+.g3 { fill: var(--lime-light); } .g4 { fill: var(--pink); } .g5 { fill: var(--yellow-light); }
+
+/* Metal to data */
+.origin { background: var(--lime-light); padding-block: 5rem; }
+.origin .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 4rem; }
+.origin p { font-size: 1.25rem; }
+.origin p + p { margin-top: 1rem; }
+
+/* Project */
+.project { padding-block: 6rem; }
+.project .cols { display: grid; grid-template-columns: 6fr 6fr; gap: 3rem 4rem; margin-top: 2rem; align-items: start; }
+.project p + p { margin-top: 1rem; }
+.project .button { margin-top: 1.75rem; }
+figure { margin: 0; background: var(--yellow-light); padding: 1.75rem; }
+figcaption { font-size: 1rem; margin-top: 1.25rem; }
+.bars { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem 1rem; align-items: center; margin: 1.25rem 0 0; }
+.bars dt { text-align: right; }
+.bars dd { margin: 0; }
+.bars span { display: block; width: calc(var(--v) / 4.6 * 100%); padding: 0.45rem 0.7rem; background: var(--pink); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.bars .us span { background: var(--lime); }
+
+/* Experience */
+.work { background: var(--pink-light); padding-block: 5rem; }
+.jobs { list-style: none; margin: 2.5rem 0 0; padding: 0; }
+.jobs > li { display: grid; grid-template-columns: 5fr 7fr; gap: 0.5rem 4rem; padding-block: 1.5rem; border-top: 2px solid var(--ink); }
+.jobs ul { margin: 0; padding-left: 1.1rem; }
+.jobs ul li + li { margin-top: 0.4rem; }
+
+.contact { padding-block: 6rem; }
+.contact p { font-size: 1.25rem; margin-top: 1.25rem; }
+.contact .button { margin-top: 1.75rem; }
+
+@media (max-width: 800px) {
+  .hero { min-height: 0; display: block; }
+  .grains { position: static; display: block; width: 100%; height: 230px; }
+  .hero-text { padding-block: 2rem 4rem; }
+  .origin .wrap, .project .cols, .jobs > li { grid-template-columns: minmax(0, 1fr); }
+  .origin, .work { padding-block: 3.5rem; }
+  .project, .contact { padding-block: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .grains path { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="grains" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="g2" d="M921 80L1500 -30L1500 -13L872 230L865 224L861 189z"/><path class="g0" d="M227 23L204 12L181 -33L368 -400L500 -400L521 -400L539 -400L396 -85L369 -31z"/><path class="g1" d="M699 584L806 650L870 637L870 549L835 529z"/><path class="g4" d="M788 891L683 921L666 948L664 979L696 1025L808 1006L838 943L835 924z"/><path class="g2" d="M482 139L502 250L572 288L631 254L647 211L586 128z"/><path class="g2" d="M281 842L255 700L265 683L304 671L360 704L387 802L347 835z"/><path class="g3" d="M490 36L543 8L567 -400L539 -400L396 -85z"/><path class="g2" d="M538 920L577 828L518 765L435 809L491 954z"/><path class="g5" d="M527 526L501 496L484 452L502 409L566 367L677 441L658 511z"/><path class="g3" d="M864 33L1500 -400L1500 -30L921 80z"/><path class="g2" d="M802 421L952 440L1031 397L893 324L786 403z"/><path class="g3" d="M486 965L381 954L350 976L330 1500L384 1500L515 1073z"/><path class="g4" d="M384 445L385 305L379 302L288 334L257 410L284 456z"/><path class="g1" d="M446 621L518 567L563 643L532 719L526 724L443 660z"/><path class="g0" d="M803 16L712 -174L634 45L700 79z"/><path class="g0" d="M180 556L272 511L326 579L304 671L265 683L181 609z"/><path class="g5" d="M887 751L882 744L766 775L788 891L835 924L896 882z"/><path class="g5" d="M370 33L466 124L467 127L366 171L312 89z"/><path class="g0" d="M817 26L789 136L861 189L921 80L864 33z"/><path class="g3" d="M896 882L835 924L838 943L1500 1500L1500 988L1131 851z"/><path class="g1" d="M788 891L683 921L629 827L674 778L757 767L766 775z"/><path class="g2" d="M141 528L123 444L244 408L257 410L284 456L272 511L180 556z"/><path class="g0" d="M538 920L666 948L664 979L515 1073L486 965L491 954z"/><path class="g1" d="M838 943L1500 1500L1046 1500L808 1006z"/><path class="g1" d="M586 128L633 46L634 45L700 79L725 148L707 184L647 211z"/><path class="g5" d="M870 637L870 549L882 544L1253 627L903 674z"/><path class="g4" d="M502 250L413 306L502 409L566 367L572 288z"/><path class="g0" d="M281 842L253 861L251 955L350 976L381 954L347 835z"/><path class="g5" d="M865 224L785 254L738 348L745 390L786 403L893 324L872 230z"/><path class="g3" d="M695 584L699 584L835 529L802 421L786 403L745 390L677 441L658 511z"/><path class="g2" d="M682 612L695 584L658 511L527 526L518 567L563 643L673 619z"/><path class="g4" d="M631 254L738 348L785 254L707 184L647 211z"/><path class="g5" d="M123 655L158 752L161 753L255 700L265 683L181 609z"/><path class="g0" d="M466 124L490 36L543 8L633 46L586 128L482 139L467 127z"/><path class="g4" d="M360 704L443 660L446 621L384 566L326 579L304 671z"/><path class="g1" d="M467 127L482 139L502 250L413 306L385 305L379 302L352 194L366 171z"/><path class="g3" d="M882 744L903 674L870 637L806 650L756 763L757 767L766 775z"/><path class="g3" d="M312 89L269 79L233 169L265 202L352 194L366 171z"/><path class="g5" d="M387 447L389 557L384 566L326 579L272 511L284 456L384 445z"/><path class="g4" d="M682 612L756 763L757 767L674 778L634 721L673 619z"/><path class="g0" d="M745 390L738 348L631 254L572 288L566 367L677 441z"/><path class="g1" d="M1500 -13L1500 323L1031 397L893 324L872 230z"/><path class="g1" d="M244 408L130 304L130 283L239 277L288 334L257 410z"/><path class="g3" d="M387 802L435 809L518 765L526 724L443 660L360 704z"/><path class="g5" d="M682 612L756 763L806 650L699 584L695 584z"/><path class="g1" d="M887 751L882 744L903 674L1253 627L1500 608L1500 988L1131 851z"/><path class="g4" d="M543 8L567 -400L712 -174L634 45L633 46z"/><path class="g4" d="M281 842L253 861L215 847L161 753L255 700z"/><path class="g2" d="M69 650L123 655L158 752L65 791L44 774z"/><path class="g4" d="M952 440L882 544L1253 627L1500 608L1500 500L1500 323L1031 397z"/><path class="g1" d="M370 33L369 -31L396 -85L490 36L466 124z"/><path class="g3" d="M384 566L446 621L518 567L527 526L501 496L389 557z"/><path class="g4" d="M52 635L56 561L141 528L180 556L181 609L123 655L69 650z"/><path class="g0" d="M577 828L629 827L674 778L634 721L532 719L526 724L518 765z"/><path class="g1" d="M664 979L515 1073L384 1500L329 1500L453 1500L696 1025z"/><path class="g2" d="M387 447L484 452L502 409L413 306L385 305L384 445z"/><path class="g0" d="M696 1025L453 1500L500 1500L1046 1500L808 1006z"/><path class="g2" d="M817 26L803 16L712 -174L567 -400L539 -400L521 -400L1500 -400L864 33z"/><path class="g2" d="M887 751L1131 851L896 882z"/><path class="g3" d="M861 189L865 224L785 254L707 184L725 148L789 136z"/><path class="g0" d="M802 421L952 440L882 544L870 549L835 529z"/><path class="g5" d="M347 835L381 954L486 965L491 954L435 809L387 802z"/><path class="g5" d="M538 920L666 948L683 921L629 827L577 828z"/><path class="g3" d="M673 619L634 721L532 719L563 643z"/><path class="g5" d="M265 202L239 277L288 334L379 302L352 194z"/><path class="g4" d="M817 26L803 16L700 79L725 148L789 136z"/><path class="g4" d="M350 976L330 1500L241 966L251 955z"/><path class="g1" d="M387 447L484 452L501 496L389 557z"/><path class="g2" d="M370 33L369 -31L227 23L269 79L312 89z"/></svg>
+  <div class="wrap hero-text">
+    <h1>Hi, I'm Dasha.</h1>
+    <p class="name">My full name is Darya, so you'll see that on anything official. Dasha is what people call me.</p>
+    <p>I'm a senior data engineer. I turn messy source data into tables people can use, mostly with dbt, Snowflake, BigQuery, and Airflow.</p>
+    <a class="button" href="https://www.linkedin.com/in/daryadragun/">Message me on LinkedIn</a>
+  </div>
+</header>
+
+<main>
+  <section class="origin">
+    <div class="wrap">
+      <h2>I used to work with a different kind of grain</h2>
+      <div>
+        <p>Before data, I was a metallurgist in high pressure die casting. In metal, a grain is a single crystal, and the pattern at the top of this page is what a lot of them look like side by side.</p>
+        <p>In a data table, the grain is what one row stands for. It's still the first thing I want to know.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="projects">
+    <div class="wrap">
+      <h2>Home Health Market Explorer</h2>
+      <div class="cols">
+        <div>
+          <p>Where does Medicare spend the most on home health care, and why? I'm building this project to find out, using public data from the Centers for Medicare &amp; Medicaid Services.</p>
+          <p>One answer so far: in 2024, Medicare paid about $8,080 per home health patient in Oklahoma, compared with $5,990 nationally, after adjusting for regional prices. Each episode of care cost less than the national average. Patients had more of them.</p>
+          <p>The Python ingestion, dbt models, tests, and semantic layer are built. The interactive dashboard is next.</p>
+          <a class="button" href="https://github.com/d-zam/home-health-market-explorer">See the code on GitHub</a>
+        </div>
+        <figure>
+          <h3>Home health episodes per patient, 2024</h3>
+          <dl class="bars">
+            <dt>Oklahoma</dt><dd><span style="--v:4.46">4.5</span></dd>
+            <dt>Texas</dt><dd><span style="--v:4.28">4.3</span></dd>
+            <dt>Louisiana</dt><dd><span style="--v:4.05">4.0</span></dd>
+            <dt class="us">US</dt><dd class="us"><span style="--v:3.08">3.1</span></dd>
+          </dl>
+          <figcaption>The three highest states and the national figure. Original Medicare only. Source: CMS Post-Acute Care Utilization data.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="experience">
+    <div class="wrap">
+      <h2>Where I've worked</h2>
+      <ol class="jobs">
+        <li>
+          <div><h3>Articore</h3><p>Data engineer, then senior data engineer<br>2022 to 2026</p></div>
+          <ul>
+            <li>Led the Airflow 3 migration for business-critical DAGs across two teams, with no downtime.</li>
+            <li>Cut the dbt test run from an hour to 20 minutes.</li>
+            <li>Modeled payments data from discovery to production, replacing spreadsheets that Finance joined by hand.</li>
+          </ul>
+        </li>
+        <li>
+          <div><h3>Bloomingdale's</h3><p>Data engineer<br>2020 to 2022</p></div>
+          <p>Supported a migration from Azure to Google Cloud. This was my first data engineering job, straight after the Insight Data Engineering fellowship.</p>
+        </li>
+        <li>
+          <div><h3>Honda Transmission Mfg.</h3><p>Materials engineer<br>2017 to 2020</p></div>
+          <p>Where the metal grains come in. I have a BS in materials science and engineering from Drexel University.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Want to talk?</h2>
+      <p>LinkedIn is the best way to reach me. I'm happy to send my full resume if you ask.</p>
+      <a class="button" href="https://www.linkedin.com/in/daryadragun/">Message me on LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<script>
+// Click a grain to change its color
+document.querySelectorAll(".grains path").forEach((grain) => {
+  grain.addEventListener("click", () => {
+    const current = Number(grain.getAttribute("class").slice(1));
+    grain.setAttribute("class", "g" + ((current + 1) % 6));
+  });
+});
+</script>
+</body>
+</html>
