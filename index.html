@@ -68,7 +68,7 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
 .bars { margin: 1.25rem 0 0; }
 .bars dt { font-weight: 650; margin-top: 0.9rem; }
 .bars dd { margin: 0.25rem 0 0; display: grid; gap: 3px; }
-.bars span { width: calc(var(--v) / 91 * 100%); padding: 0.15rem 0.6rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.bars span { width: calc(var(--v) / var(--max, 91) * 100%); padding: 0.15rem 0.6rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .low { background: var(--lime); }
 .high { background: var(--pink); }
 .key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; margin-top: 0.75rem; font-size: 1rem; }
@@ -104,7 +104,7 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
   <div class="wrap hero-text">
     <h1>Hi, I'm Dasha.</h1>
     <p class="name">I'm a senior data engineer. I turn messy source data into tables people can use, mostly with dbt, Snowflake, BigQuery, and Airflow.</p>
-    <p>I built this site and its project with Claude. I chose the questions, made the modeling decisions, and tested the results.</p>
+    <p>I built this site and its projects with Claude. I chose the questions, made the modeling decisions, and tested the results.</p>
     <a class="button" href="https://www.linkedin.com/in/daryadragun/">Message me on LinkedIn</a>
   </div>
 </header>
@@ -121,6 +121,36 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
   </section>
 
   <section class="project" id="projects">
+    <div class="wrap">
+      <h2>Bank Credit Health Explorer</h2>
+      <div class="cols">
+        <div>
+          <p class="finding">When interest rates rose in 2022, banks' margins recovered in three quarters. Their credit card losses climbed for nine.</p>
+          <p>A bank's margin is what it earns on interest after paying for deposits and borrowing. Credit card losses are balances that customers didn't repay and the bank wrote off. By mid-2024, banks were writing off 4.82% of card balances a year.</p>
+          <p>The data shows the timing, not the cause. Pandemic aid also kept losses unusually low in 2021.</p>
+          <p>The project combines two public APIs, covers more than 5,400 banks since 2019, and accounts for mergers and name changes. I checked the totals against the FDIC's own quarterly report.</p>
+          <div class="links"><a class="button" href="https://www.daryazamora.com/bank-credit-health-explorer/">Explore the data</a> <a href="https://github.com/d-zam/bank-credit-health-explorer">See the code on GitHub</a></div>
+        </div>
+        <figure>
+          <h3>Bank margins and credit card losses, as yearly rates</h3>
+          <p class="key"><span><i class="low"></i> Net interest margin</span> <span><i class="high"></i> Credit card losses</span></p>
+          <dl class="bars" style="--max:4.82">
+            <dt>Early 2022, rates start rising</dt>
+            <dd><span class="low" style="--v:2.54">2.54%</span><span class="high" style="--v:1.85">1.85%</span></dd>
+            <dt>Late 2022, margins recover</dt>
+            <dd><span class="low" style="--v:3.39">3.39%</span><span class="high" style="--v:2.62">2.62%</span></dd>
+            <dt>Mid-2024, card losses peak</dt>
+            <dd><span class="low" style="--v:3.16">3.16%</span><span class="high" style="--v:4.82">4.82%</span></dd>
+            <dt>Third quarter of 2026</dt>
+            <dd><span class="low" style="--v:3.39">3.39%</span><span class="high" style="--v:3.52">3.52%</span></dd>
+          </dl>
+          <figcaption>All FDIC-insured banks combined, except U.S. branches of foreign banks. Source: FDIC BankFind.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="project">
     <div class="wrap">
       <h2>Home Health Market Explorer</h2>
       <div class="cols">
