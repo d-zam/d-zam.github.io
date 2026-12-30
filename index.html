@@ -61,6 +61,7 @@ a:hover { background: var(--yellow); }
 
 /* Project */
 .project { padding-block: 6rem; }
+.status { display: inline-block; padding: 0.3rem 0.7rem; background: var(--yellow); font: 650 1rem/1.3 "Atkinson", system-ui, sans-serif; letter-spacing: 0; vertical-align: middle; white-space: nowrap; }
 .project .cols { display: grid; grid-template-columns: 6fr 6fr; gap: 3rem 4rem; margin-top: 2rem; align-items: start; }
 .project p + p { margin-top: 1rem; }
 .links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 1.75rem; }
@@ -135,36 +136,6 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
 
   <section class="project" id="projects">
     <div class="wrap">
-      <h2>Bank Credit Health Explorer</h2>
-      <div class="cols">
-        <div>
-          <p class="finding">When interest rates rose in 2022, banks' margins recovered in three quarters. Their credit card losses climbed for nine.</p>
-          <p>A bank's margin is what it earns on interest after paying for deposits and borrowing. Credit card losses are balances that customers didn't repay and the bank wrote off. By mid-2024, banks were writing off 4.82% of card balances a year.</p>
-          <p>The data shows the timing, not the cause. Pandemic aid also kept losses unusually low in 2021.</p>
-          <p>The project combines two public APIs, covers more than 5,400 banks since 2019, and accounts for mergers and name changes. I checked the totals against the FDIC's own quarterly report.</p>
-          <div class="links"><a class="button" href="https://www.daryazamora.com/bank-credit-health-explorer/">Explore the data</a> <a href="https://github.com/d-zam/bank-credit-health-explorer">See the code on GitHub</a></div>
-        </div>
-        <figure>
-          <h3>Bank margins and credit card losses, as yearly rates</h3>
-          <p class="key"><span><i class="low"></i> Net interest margin</span> <span><i class="high"></i> Credit card losses</span></p>
-          <dl class="bars" style="--max:4.82">
-            <dt>Early 2022, rates start rising</dt>
-            <dd><span class="low" style="--v:2.54">2.54%</span><span class="high" style="--v:1.85">1.85%</span></dd>
-            <dt>Late 2022, margins recover</dt>
-            <dd><span class="low" style="--v:3.39">3.39%</span><span class="high" style="--v:2.62">2.62%</span></dd>
-            <dt>Mid-2024, card losses peak</dt>
-            <dd><span class="low" style="--v:3.16">3.16%</span><span class="high" style="--v:4.82">4.82%</span></dd>
-            <dt>Third quarter of 2026</dt>
-            <dd><span class="low" style="--v:3.39">3.39%</span><span class="high" style="--v:3.52">3.52%</span></dd>
-          </dl>
-          <figcaption>All FDIC-insured banks combined, except U.S. branches of foreign banks. Source: FDIC BankFind.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="project">
-    <div class="wrap">
       <h2>Where to look for gaps in help at home</h2>
       <p class="finding">In 126 counties, more older people have trouble dressing or bathing than is typical for their state, but fewer use home health care.</p>
       <figure class="usmap">
@@ -234,6 +205,36 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
           <p>The project runs from Python API pulls through tested dbt models to a semantic layer. You can also query the data yourself, right in your browser.</p>
           <div class="links"><a class="button" href="https://www.daryazamora.com/home-health-market-explorer/map.html">Explore the map</a> <a href="https://www.daryazamora.com/home-health-market-explorer/">Query the data</a> <a href="https://github.com/d-zam/home-health-market-explorer">See the code on GitHub</a></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project">
+    <div class="wrap">
+      <h2>Bank Credit Health Explorer <span class="status">In progress</span></h2>
+      <div class="cols">
+        <div>
+          <p class="finding">When interest rates rose in 2022, banks' margins recovered in three quarters. Their credit card losses climbed for nine.</p>
+          <p>A bank's margin is what it earns on interest after paying for deposits and borrowing. Credit card losses are balances that customers didn't repay and the bank wrote off. By mid-2024, banks were writing off 4.82% of card balances a year.</p>
+          <p>The data shows the timing, not the cause. Pandemic aid also kept losses unusually low in 2021.</p>
+          <p>The project combines two public APIs, covers more than 5,400 banks since 2019, and accounts for mergers and name changes. I checked the totals against the FDIC's own quarterly report.</p>
+          <div class="links"><a class="button" href="https://www.daryazamora.com/bank-credit-health-explorer/">Explore the data</a> <a href="https://github.com/d-zam/bank-credit-health-explorer">See the code on GitHub</a></div>
+        </div>
+        <figure>
+          <h3>Bank margins and credit card losses, as yearly rates</h3>
+          <p class="key"><span><i class="low"></i> Net interest margin</span> <span><i class="high"></i> Credit card losses</span></p>
+          <dl class="bars" style="--max:4.82">
+            <dt>Early 2022, rates start rising</dt>
+            <dd><span class="low" style="--v:2.54">2.54%</span><span class="high" style="--v:1.85">1.85%</span></dd>
+            <dt>Late 2022, margins recover</dt>
+            <dd><span class="low" style="--v:3.39">3.39%</span><span class="high" style="--v:2.62">2.62%</span></dd>
+            <dt>Mid-2024, card losses peak</dt>
+            <dd><span class="low" style="--v:3.16">3.16%</span><span class="high" style="--v:4.82">4.82%</span></dd>
+            <dt>Third quarter of 2026</dt>
+            <dd><span class="low" style="--v:3.39">3.39%</span><span class="high" style="--v:3.52">3.52%</span></dd>
+          </dl>
+          <figcaption>All FDIC-insured banks combined, except U.S. branches of foreign banks. Source: FDIC BankFind.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
