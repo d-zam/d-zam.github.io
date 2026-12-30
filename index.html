@@ -27,9 +27,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 "Atkinson", system-ui, sans-serif; }
-h1, h2, h3 { font-family: "Gabarito", system-ui, sans-serif; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: "Gabarito", system-ui, sans-serif; line-height: 1.08; margin: 0; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -0.015em; }
-h3 { font-size: 1.375rem; font-weight: 650; }
+h3, h4 { font-size: 1.375rem; font-weight: 650; }
 p { margin: 0; max-width: 60ch; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 a:hover { background: var(--yellow); }
@@ -59,8 +59,13 @@ a:hover { background: var(--yellow); }
 .origin p { font-size: 1.25rem; }
 .origin p + p { margin-top: 1rem; }
 
-/* Project */
-.project { padding-block: 6rem; }
+/* Projects */
+.projects-intro { padding-top: 6rem; }
+.projects-intro h2 { font-size: clamp(2.75rem, 6vw, 4.25rem); font-weight: 800; }
+.projects-intro p { margin-top: 0.75rem; font-size: 1.25rem; }
+.project { padding-block: 3.5rem; }
+.project:has(+ .work) { padding-bottom: 6rem; }
+.project-title { font-size: clamp(1.75rem, 3.5vw, 2.375rem); font-weight: 700; letter-spacing: -0.01em; }
 .status { display: inline-block; padding: 0.3rem 0.7rem; background: var(--yellow); font: 650 1rem/1.3 "Atkinson", system-ui, sans-serif; letter-spacing: 0; vertical-align: middle; white-space: nowrap; }
 .project .cols { display: grid; grid-template-columns: 6fr 6fr; gap: 3rem 4rem; margin-top: 2rem; align-items: start; }
 .project p + p { margin-top: 1rem; }
@@ -92,9 +97,8 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
 /* Experience */
 .work { background: var(--pink-light); padding-block: 5rem; }
 .jobs { list-style: none; margin: 2.5rem 0 0; padding: 0; }
-.jobs > li { display: grid; grid-template-columns: 5fr 7fr; gap: 0.5rem 4rem; padding-block: 1.5rem; border-top: 2px solid var(--ink); }
-.jobs ul { margin: 0; padding-left: 1.1rem; }
-.jobs ul li + li { margin-top: 0.4rem; }
+.jobs > li { display: grid; grid-template-columns: 3fr 5fr 6fr; gap: 0.25rem 2rem; align-items: baseline; padding-block: 1.25rem; border-top: 2px solid var(--ink); }
+.years { font-variant-numeric: tabular-nums; }
 
 .contact { padding-block: 6rem; }
 .contact p { font-size: 1.25rem; margin-top: 1.25rem; }
@@ -106,7 +110,9 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
   .hero-text { padding-block: 2rem 4rem; }
   .origin .wrap, .project .cols, .jobs > li { grid-template-columns: minmax(0, 1fr); }
   .origin, .work { padding-block: 3.5rem; }
-  .project, .contact { padding-block: 4rem; }
+  .projects-intro { padding-top: 4rem; }
+  .project { padding-block: 2.5rem; }
+  .contact { padding-block: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .grains path, .us path { transition: none; } }
 </style>
@@ -134,13 +140,20 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
     </div>
   </section>
 
-  <section class="project" id="projects">
+  <section class="projects-intro" id="projects">
     <div class="wrap">
-      <h2>Where to look for gaps in help at home</h2>
+      <h2>Projects</h2>
+      <p>Built with public data, from the first API call to the finished page.</p>
+    </div>
+  </section>
+
+  <section class="project">
+    <div class="wrap">
+      <h3 class="project-title">Where to look for gaps in help at home</h3>
       <p class="finding">In 126 counties, more older people have trouble dressing or bathing than is typical for their state, but fewer use home health care.</p>
       <figure class="usmap">
         <div class="maphead">
-          <h3 id="mapnote">Pick a state to see its counties</h3>
+          <h4 id="mapnote">Pick a state to see its counties</h4>
           <p class="key"><span><i class="hot"></i> County that stands out</span></p>
         </div>
 <svg class="us" viewBox="-3 -3 1006 647" role="img" aria-label="Map of the United States with 126 counties highlighted in 33 states. Missouri, Kentucky, and Iowa have the most."><a href="https://www.daryazamora.com/home-health-market-explorer/map.html?state=AL" tabindex="-1" data-label="Alabama: none stand out"><path d="M688.6 495.5L688 499.1L689.7 500.7L686.9 504.7L679.3 506.4L681 505.3L681.1 504.2L677.9 500.5L678.4 498.9L677.6 496.5L676 495.9L674.9 496.9L674 504.9L671.5 505.1L670.3 504L668.6 504.1L667.5 495.4L666.7 489.1L666.4 486.3L665.4 478.6L664.6 472.3L664.2 467.6L664.3 459.5L664.3 457.5L664.4 451L664.6 442.5L664.6 441L664.8 433.7L664.9 427.8L665 422.6L665.2 415L665.2 414.3L665.3 408.6L665.4 405.1L665.5 402.3L665.7 394.7L663.5 392.4L667.6 391.8L675.1 391.2L682.5 390.6L682.8 390.6L690.1 390L691.1 390L700.2 389.1L700.4 389.1L708.9 388.3L714.2 387.8L714.9 390.7L716.5 396.3L716.7 397.1L717.2 398.7L718.8 404.3L720.2 409.1L720.9 411.9L721.3 413.4L723 419.2L724.1 423.3L724.5 424.6L726.4 431.6L726.6 432.1L728.1 437.7L729.7 440.4L731.1 443.8L732.9 445.9L733.6 449L733.2 450.1L735.7 451.6L735.3 452.4L732.7 455L733.1 456.8L733 458.5L731.9 462.4L732.3 463.7L732.4 464.2L734.6 469.8L734.4 475L734.4 477.9L736.4 480.4L737 482.1L727.1 483.3L726.9 483.3L715.9 484.6L712.8 485L708.6 485.4L702.5 485.9L700.5 486.1L692.7 486.8L683.7 487.7L683.3 490.9z"/></a>
@@ -211,7 +224,7 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
 
   <section class="project">
     <div class="wrap">
-      <h2>Bank Credit Health Explorer <span class="status">In progress</span></h2>
+      <h3 class="project-title">Bank Credit Health Explorer <span class="status">In progress</span></h3>
       <div class="cols">
         <div>
           <p class="finding">When interest rates rose in 2022, banks' margins recovered in three quarters. Their credit card losses climbed for nine.</p>
@@ -221,7 +234,7 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
           <div class="links"><a class="button" href="https://www.daryazamora.com/bank-credit-health-explorer/">Explore the data</a> <a href="https://github.com/d-zam/bank-credit-health-explorer">See the code on GitHub</a></div>
         </div>
         <figure>
-          <h3>Bank margins and credit card losses, as yearly rates</h3>
+          <h4>Bank margins and credit card losses, as yearly rates</h4>
           <p class="key"><span><i class="low"></i> Net interest margin</span> <span><i class="high"></i> Credit card losses</span></p>
           <dl class="bars" style="--max:4.82">
             <dt>Early 2022, rates start rising</dt>
@@ -243,22 +256,9 @@ figcaption { font-size: 1rem; margin-top: 1.25rem; }
     <div class="wrap">
       <h2>Where I've worked</h2>
       <ol class="jobs">
-        <li>
-          <div><h3>Articore</h3><p>Data engineer, then senior data engineer<br>2022 to 2026</p></div>
-          <ul>
-            <li>Led the Airflow 3 migration for business-critical DAGs across two teams, with no downtime.</li>
-            <li>Cut the dbt test run from an hour to 20 minutes.</li>
-            <li>Modeled payments data from discovery to production, replacing spreadsheets that Finance joined by hand.</li>
-          </ul>
-        </li>
-        <li>
-          <div><h3>Bloomingdale's</h3><p>Data engineer<br>2020 to 2022</p></div>
-          <p>Supported a migration from Azure to Google Cloud. This was my first data engineering job, straight after the Insight Data Engineering fellowship.</p>
-        </li>
-        <li>
-          <div><h3>Honda Transmission Mfg.</h3><p>Materials engineer<br>2017 to 2020</p></div>
-          <p>Where the metal grains come in. I have a BS in materials science and engineering from Drexel University.</p>
-        </li>
+        <li><span class="years">2022 to 2026</span><h3>Articore</h3><p>Data engineer, then senior data engineer</p></li>
+        <li><span class="years">2020 to 2022</span><h3>Bloomingdale's</h3><p>Data engineer</p></li>
+        <li><span class="years">2017 to 2020</span><h3>Honda Transmission Mfg.</h3><p>Materials engineer</p></li>
       </ol>
     </div>
   </section>
